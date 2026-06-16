@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ingestion-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/elio
+    username: elio
+    password: elio
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+openai:
+  api-key: ${OPENAI_API_KEY:your-openai-key}
+  embedding-model: text-embedding-3-small
+  base-url: https://api.openai.com/v1
+
+qdrant:
+  host: ${QDRANT_HOST:localhost}
+  port: ${QDRANT_PORT:6333}
+  collection: elio_chunks
+
+gmail:
+  max-emails: 200

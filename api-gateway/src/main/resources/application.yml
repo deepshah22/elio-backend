@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  datasource:
+    url: jdbc:postgresql://localhost:5432/elio
+    username: elio
+    password: elio
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
+            scope:
+              - openid
+              - email
+              - profile
+              - https://www.googleapis.com/auth/gmail.readonly
+            access-type: offline
+  session:
+    jdbc:
+      initialize-schema: never
+    timeout: 86400s
+
+services:
+  rag-service:
+    url: ${RAG_SERVICE_URL:http://localhost:8081}
+  ingestion-service:
+    url: ${INGESTION_SERVICE_URL:http://localhost:8082}
+
+frontend:
+  url: ${FRONTEND_URL:https://curiousheadlabs.com}
